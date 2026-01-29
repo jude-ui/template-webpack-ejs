@@ -1,0 +1,14 @@
+<%
+  const _src = locals._src || '../';
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+%>
+
+    <footer>
+      <strong>Footer</strong>
+    </footer>
+  </div>
+  <!-- // wrap -->
+  <%- include('../include/_foot', {_src}) %>
+</body>
+</html>

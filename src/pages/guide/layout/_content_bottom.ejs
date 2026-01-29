@@ -1,0 +1,18 @@
+<%_
+const COMPONENTS_JS_VERSION = '251110';
+  const _src = locals._src || '../';
+_%>
+      </article>
+    </main>
+  </div>
+  <!-- // g-wrapper -->
+  <%_ if (process.env.NODE_ENV === 'development') { _%>
+  <script src="<%= _src %>js/index.js"></script>
+  <%_ } _%>
+  <script src="<%= _src %>js/lib/jquery-3.5.1.min.js"></script>
+  <script src="<%= _src %>js/lib/swiper-11.1.3.min.js"></script>
+  <script src="<%= _src %>js/guide/prism-1.29.0.min.js"></script>
+  <script src="<%= _src %>js/components/components_<%= COMPONENTS_JS_VERSION%>.js"></script>
+  <script src="<%= _src %>js/guide/guide.js"></script>
+</body>
+</html>

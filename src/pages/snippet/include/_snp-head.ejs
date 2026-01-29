@@ -1,0 +1,22 @@
+<%
+  const COMPONENTS_CSS_VERSION = '260102'
+  const lang = locals.lang;
+  const _src = locals._src;
+  const title = locals.title || '타이틀 없음';
+%>
+
+<!DOCTYPE html>
+<html lang="<%- lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name='viewport' content='width=device-width,initial-scale=1.0,minimum-scale=1.0'>
+  <meta name="format-detection" content="telephone=no"><!-- 모바일 환경에서 아이폰에서 일반숫자나, Datetime 등의 타입 전화번호 인식 방지 -->
+  <title><%= title %></title>
+  <link href="<%= _src %>css/lib/webfonts-6.7.2/all-6.7.2.min.css" rel="stylesheet">
+  <link href="<%= _src %>css/lib/swiper-11.2.10.min.css" rel="stylesheet">
+  <link href="<%= _src %>css/custom/scroltable_custom.css" rel="stylesheet">
+  <link href="<%= _src %>css/custom/popup-comm.css" rel="stylesheet">
+  <link href="<%= _src %>css/custom/board-comm-260102.css" rel="stylesheet">
+  <link href="<%= _src %>css/components_<%= COMPONENTS_CSS_VERSION %>.css" rel="stylesheet">
+</head>

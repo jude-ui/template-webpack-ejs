@@ -1,0 +1,20 @@
+<%_
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+  const isMain = locals.isMain ? ' wrap_main' : '';
+  const lang = locals.lang || 'ko';
+  const _src = locals._src || '../';
+  const title = locals.title || '타이틀 없음';
+_%>
+
+<%- include('../include/_head', {lang,_src,title}) _%>
+<body>
+  <div class="direct-link">
+    <a href="#gnbMenu">메뉴 바로가기</a>
+    <a href="#mainContent">본문 바로가기</a>
+  </div>
+  
+  <div class="wrap<%= isMain %>">
+    <header>
+      <h1>Header</h1>
+    </header>

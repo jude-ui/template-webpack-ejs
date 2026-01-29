@@ -1,0 +1,7 @@
+@charset "UTF-8";
+/* v26.01.02 */
+$breakpoint-pc: 1200px; // 값 변경시 board-comm.scss도 같이 변경할 것
+@import './components/colorData'; // 색상 데이터
+@import './components/common'; // font, global
+@import './components/compo'; // 마크업 컴포넌트
+@import './components/templates'; // 마크업 tempaltes

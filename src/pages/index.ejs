@@ -1,0 +1,307 @@
+<%
+  const APP_TITLE = '프로젝트 이름'
+%>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title><%= APP_TITLE %></title>
+<link rel="shortcut icon" href="./images/favicon-html.ico">
+<style>
+@charset "UTF-8";
+/* v250902 */
+body{margin:0;padding:0;font-family:'Apple SD Gothic Neo', '맑은 고딕', 'Malgun Gothic', '돋움', 'Dotum', sans-serif;background-color:#f5f5f5}
+.screen_out{overflow:hidden;position:absolute;width:0;height:0;line-height:0;text-indent:-9999px}
+.wrap{overflow:hidden;position:relative;min-height: 100vh;padding: 0 10px 100px;box-sizing: border-box}
+.box_info h1{overflow: hidden;margin:0;padding:5px 0 10px;border-bottom: 2px solid #000;font-size:32px;line-height: 38px;color:#1a1a1a;text-overflow:ellipsis;white-space:nowrap}
+.info_krew{color:royalblue;border-bottom: 1px solid black}
+.group_link{display: flex;flex-wrap: wrap;padding-top:15px}
+.group_link strong{width: 100%;padding-top:0}
+.group_link .link_txt{font-weight: 600;font-size:16px;line-height:20px;color:#6c6c6c;letter-spacing: -0.02em;text-decoration: none}
+.group_link .link_txt:hover, .group_link .link_txt.on{font-weight: 700;color:#0077f7;text-decoration: underline}
+.group_link .link_txt + .link_txt{margin-left:16px}
+strong{display:block;padding:10px 0;color:#000}
+.section_index{max-width:1600px;margin:10px auto 0;padding:5px 15px 15px;background-color:#fff;border-radius: 10px;box-sizing:border-box;box-shadow: 0px 0px 5px rgba(0,0,0,.1)}
+.section_index + .section_index{margin-top:15px}
+.tbl_comm{width:100%;border-spacing:0;border-collapse:collapse;border:1px solid #d0d0d0;table-layout:fixed;word-break:break-all;word-wrap:break-word}
+caption{padding:10px 0;font-size:24px;font-weight:600;text-align:left}
+.tbl_comm th:first-child, .tbl_comm td:first-child{border-left:0}
+.tbl_comm th, .tbl_comm td{padding:8px;border-left:1px solid #d0d0d0;line-height:18px;word-break:keep-all}
+.tbl_comm th{padding:12px 10px;font-size:13px;background-color:#ededed}
+.tbl_comm td{border-top:1px solid #d0d0d0;font-size:14px}
+.tbl_comm tr:hover td{background-color:#f6f6f6}
+.tbl_comm [class*="point"]:hover td{opacity:0.8}
+.tbl_comm tbody td:first-child{font-weight:bold}
+.tbl_comm tbody .point_add td{background-color:#bfeccf} /* point 컬러 (추가) */
+.tbl_comm tbody .point_update td{background-color:#ffe99b} /* point 컬러 (수정) */
+.tbl_comm tbody .point_remove td, .tbl_comm tbody .point_remove a{font-weight:normal;color:#ffdcdc;background-color:#ff8181;text-decoration:line-through;pointer-events:none} /* point 컬러 (제거) */
+.point_delete{background:#ff8181}
+.point_add{background:#bfeccf}
+.point_update{background:#ffe99b}
+.tbl_comm .link_preview{display:block;margin:-8px;padding:8px}
+.box_info{padding:12px 15px 10px}
+.txt_subinfo{display:flex;gap: 12px;align-items:flex-start;padding-top:15px;font-size:14px;font-weight:600}
+.txt_subinfo div{padding:4px 5px 3px;border-radius: 4px}
+a{color:#5087ef;word-break:break-all}
+a:visited{color:#5425e0}
+.btn_top{overflow:hidden;position:fixed;bottom:30px;right:30px;width:40px;height:40px;border:1px solid #1a1a1a;border-radius:4px;font-size:0;line-height:0;background:rgba(255,255,255,.8);text-indent:-9999px;opacity:0;transition:opacity .3s;cursor:pointer;outline:0}
+.btn_top:before{position:absolute;top:calc(50% + 2px);left:50%;width:10px;height:10px;border:2px solid #1a1a1a;border-bottom:0 none;border-right:0 none;transform:translate(-50%, -50%) rotate(45deg);content:''}
+.btn_top.on{opacity:1}
+.btn_top.on:hover{opacity:.5;}
+</style>
+<script>
+  (function () {
+    'use strict';
+    document.addEventListener('DOMContentLoaded', function () {
+      const isGit = window.location.href.includes('192.168.1.206:1000');
+      if (!isGit) {
+        var elements = document.querySelector('[rel="shortcut icon"]');
+        elements.setAttribute('href', '../../images/favicon-html-local.ico');
+      }
+      const option = {
+        wrap: '.wrap', // 구조 제일 뒤에 아이프레임을 추가할 wrapper 클래스
+        el: 'a.link_preview', // 미리보기 할 공통된 셀렉터
+        width: 1440, // 미리보기 페이지의 가로 범위
+        height: 1080, // 미리보기 페이지의 세로 범위
+        scale: 0.45, // 미리보기 페이지의 축소 스케일
+        frameX: 30, // 미리보기할 프레임의 마우스로부터의 X좌표 거리
+        frameY: -100, // 미리보기할 프레임의 마우스로부터의 Y좌표 거리
+        btnToTop: '.btn_top'
+      }
+      preview(option);
+  
+      const btn = document.querySelector(option.btnToTop);
+      const wrap = document.querySelector(option.wrap);
+      
+      // 맨 위로 버튼
+      btn.addEventListener('click', function () {
+        window.scrollTo(0, 0);
+      });
+  
+      // 스크롤 방향 체크
+      (function() {
+        let delta = null;
+        wrap.addEventListener('mousewheel', checkScroll); // IE, Chrome, Opera
+        wrap.addEventListener('DOMMouseScroll', checkScroll); // FireFox
+        wrap.addEventListener('WheelEvent', checkScroll); // Safari
+  
+        function checkScroll(e) {
+          delta = 0;
+          e.detail ? delta = e.detail * -40 : delta = e.wheelDelta;
+          if ( delta > 0 ) {
+            // 위로 스크롤
+            if ( !(btn.classList.contains('on')) ) {
+              btn.classList.add('on');
+            }
+          } else if ( delta < 0 ) {
+            // 밑으로 스크롤
+            if ( (btn.classList.contains('on')) ) {
+              btn.classList.remove('on');
+            }
+          }
+        }
+      }());
+  
+      // 링크 href 생성
+      const linkPreview = document.querySelectorAll('.link_preview')
+      const urlOrigin = window.location.href;
+      const isIndexHtml = window.location.href.includes('index.html');
+      const isHtmlInPath = window.location.href.includes('html');
+      const isBuild = window.location.href.includes('build');
+      const isServer = !isIndexHtml && !isHtmlInPath;
+
+      if (isServer) {
+        const el = document.createElement('div')
+        el.innerHTML = 'Git';
+        const styles = {
+          position: 'fixed',
+          top: 0,
+          right: 0,
+          padding: '9px 15px 4px',
+          fontWeight: 700,
+          fontSize: '16px',
+          lineHeight: '20px',
+          color: '#ffcd00',
+          background: '#000'
+        }
+        Object.assign(el.style, styles)
+        document.querySelector('.wrap').appendChild(el)
+      }
+
+      linkPreview.forEach(el => {
+        let link;
+        let url = new URL(urlOrigin);
+
+        if (isIndexHtml) {
+          // index.html 이 경로에 포함될 경우
+          const baseLink = urlOrigin.substring(0, urlOrigin.lastIndexOf('/') + 1);
+          if (!isBuild) { // localhost 지만 index.html이 경로에 추가될 경우
+            // build 경로가 없는 경우
+            const isIncludeHtml = baseLink.includes('html/')
+            link = baseLink + (isIncludeHtml ? '' : 'html/') + el.innerHTML;
+          } else {
+            // build 경로가 있는 경우
+            link = baseLink + 'html/' + el.innerHTML;
+          }
+        } else {
+          // index.html이 없고, 경로에 html이 있는 경우
+          if (!url.pathname.endsWith('/')) {
+            url.pathname += '/';
+          }
+          url.pathname += (isHtmlInPath ? '' : 'html/') + el.innerHTML; // 로컬(html)과 Git 분기처리
+          link = url.href;
+        }
+
+        el.setAttribute('href', link)
+      })
+
+      // page 미리 보기
+      function preview(option) {
+        const element = document.querySelectorAll(option.el),
+          html = '<iframe id="popupView" frameborder="0" scrolling="no" style="position:absolute;z-index:9999;width:' + option.width + 'px;height:' + option.height + 'px;-webkit-transform:scale(' + option.scale + ');transform: scale(' + option.scale + ');-webkit-transform-origin:top left;transform-origin:top left;background:#fff;border-radius:10px;box-shadow:0 0 4px 0 rgba(0, 0, 0, 0.18), 0 4px 10px 0 rgba(0, 0, 0, 0.27), 0 16px 40px 0 rgba(85, 92, 107, 0.4)"></iframe>';
+
+        for(var i = 0, len = element.length ; i < len ; i++){
+          element[i].addEventListener('mouseenter', linkOver);
+          element[i].addEventListener('mouseleave', linkLeave);
+        }
+
+        // 링크 마우스 enter
+        function linkOver(e) {
+          const div = document.createElement('div');
+          div.innerHTML = html;
+          while (div.children.length > 0) {
+            wrap.appendChild(div.children[0]);
+          }
+
+          const targetX = e.pageX + option.frameX,
+                targetY = e.pageY + option.frameY,
+                popupView = document.querySelector('#popupView'),
+                url = this.getAttribute('href');
+            
+          popupView.setAttribute('src', url);
+
+          const winWid = window.innerWidth - 15
+            || document.documentElement.clientWidth,
+            winHei = window.innerHeight
+            || document.documentElement.clientHeight,
+            widMouseToFrameRightEdge = option.width * option.scale + option.frameX,
+            widMouseToWindowRightEdge = winWid - e.clientX,
+            heiMouseToFrameBottomEdge = option.height * option.scale + option.frameY,
+            heiMouseToWindowBottomEdge = winHei - e.clientY,
+            isFrameWidInside = widMouseToWindowRightEdge > widMouseToFrameRightEdge,
+            isFrameHeiInside = heiMouseToWindowBottomEdge > heiMouseToFrameBottomEdge;
+
+          if ( !(isFrameWidInside && isFrameHeiInside) ) {
+            if ( !isFrameWidInside && !isFrameHeiInside ) {
+              popupView.style.left = (e.pageX - option.frameX - option.width * option.scale).toFixed(0) + 'px';
+              correctionHeight();
+              return;
+            }
+            if ( !isFrameWidInside ) {
+              popupView.style.left = (e.pageX - option.frameX - option.width * option.scale).toFixed(0) + 'px';
+              popupView.style.top = targetY + 'px';
+            }
+            if ( !isFrameHeiInside ) {
+              popupView.style.left = targetX + 'px';
+              correctionHeight();
+            }
+          } else {
+            popupView.style.left = targetX + 'px';
+            popupView.style.top = targetY + 'px';
+          }
+
+          // 프레임 위치 조정
+          function correctionHeight() {
+            if ( heiMouseToFrameBottomEdge > e.clientY ) {
+              popupView.style.top = (e.pageY - e.clientY + 10) + 'px';
+            } else {
+              popupView.style.top = (e.pageY - option.height * option.scale - option.frameY).toFixed(0) + 'px';
+            }
+          }
+        }
+
+        function linkLeave() {
+          popupView.parentNode.removeChild(popupView);
+        }
+      }
+    });
+  }());
+</script>
+</head>
+<body>
+<div class="wrap">
+  <!-- <div class="tit_head">
+    <div class="inner_head">
+      <div class="info_tit">
+        <h1><%= APP_TITLE %></h1>
+      </div>
+    </div>
+  </div> -->
+  <div class="section_index box_info">
+    <h1><%= APP_TITLE %></h1>
+    <!-- 불필요시 주석 -->
+    <!-- <div class="group_link">
+      <strong>관련 링크</strong>
+      <a href="#none" class="link_txt on">농식품 공무원 교육원</a>
+      <a href="#none" class="link_txt">농식품 공무원 교육원</a>
+    </div> -->
+    <!-- // 불필요시 주석 -->
+    <div class="txt_subinfo">
+      <div class="point_add">녹색줄 : 신규 페이지</div>
+      <div class="point_update">노란줄 : 수정된 페이지</div>
+      <div class="point_delete">빨간줄 : 스펙아웃 또는 보류</div>
+    </div>
+  </div>
+  <!-- section_index -->
+
+  <% const pages = require('./index.json'); %>
+  <% for(const group in pages) { %>
+    <div class="section_index">
+      <table class="tbl_comm">
+        <caption><%= group %></caption>
+        <colgroup>
+          <col style="width:13%">
+          <col style="width:13%">
+          <col style="width:13%">
+          <col style="width:13%">
+          <col>
+          <col style="width:12%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>1 Depth</th>
+            <th>2 Depth</th>
+            <th>3 Depth</th>
+            <th>4 Depth</th>
+            <th>URL</th>
+            <th>기타</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%# 뎁스 구분 세퍼레이터 %>
+          <% const separator = '__' %>
+          <% const getCellNameByDepth = (item, depth) => item?.depth.split(separator)[depth] %>
+          <% const mergeDuplicateDepth = (item, idx, depth) => { %>
+            <% return idx === 0 || getCellNameByDepth(item, depth) !== getCellNameByDepth(pages[group][idx - 1], depth)
+                ? getCellNameByDepth(item, depth)
+                : ''; %>
+          <% } %>
+          <% pages[group].forEach( (item, idx) => { %>
+            <tr class="<%= item.class || '' %>">
+              <td><%= mergeDuplicateDepth(item, idx, 0) %></td>
+              <td><%= mergeDuplicateDepth(item, idx, 1) %></td>
+              <td><%= mergeDuplicateDepth(item, idx, 2) %></td>
+              <td><%= getCellNameByDepth(item, 3) || '' %></td>
+              <td><a target="_blank" class="link_preview"><%= item.path %></a></td>
+              <td><%- item.comments || '' %></td>
+            </tr>
+          <%}) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+  <!-- // section_index -->
+  <button type="button" class="btn_top">맨 위로</button>
+</div>
+</body>
+</html>

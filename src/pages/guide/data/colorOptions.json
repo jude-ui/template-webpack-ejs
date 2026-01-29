@@ -1,0 +1,29 @@
+{
+  "steps": ["", "_95", "_90", "_85", "_80", "_75", "_70", "_65", "_60", "_55", "_50", "_45", "_40", "_35", "_30", "_25", "_20", "_15", "_10", "_5"],
+  "arrBasicColorList": [
+    {"name": "white", "val": "255, 255, 255", "txtColor": "black", "stepTxtBlack": 100},
+    {"name": "black", "val": "0, 0, 0", "txtColor": "white", "stepTxtBlack": 40},
+    {"name": "gray", "val": "220, 220, 220", "txtColor": "black", "stepTxtBlack": 100},
+    {"name": "blue", "val": "38, 155, 255", "txtColor": "white", "stepTxtBlack": 100},
+    {"name": "navy", "val": "0, 82, 195", "txtColor": "white", "stepTxtBlack": 50},
+    {"name": "green", "val": "0, 165, 60", "txtColor": "white", "stepTxtBlack": 100},
+    {"name": "yellow", "val": "255, 226, 0", "txtColor": "black", "stepTxtBlack": 100},
+    {"name": "orange", "val": "241, 93, 18", "txtColor": "white", "stepTxtBlack": 100},
+    {"name": "red", "val": "253, 93, 93", "txtColor": "white", "stepTxtBlack": 90},
+    {"name": "pink", "val": "250, 87, 168", "txtColor": "white", "stepTxtBlack": 90},
+    {"name": "purple", "val": "188, 99, 245", "txtColor": "white", "stepTxtBlack": 90},
+    {"name": "teal", "val": "30, 181, 181", "txtColor": "white", "stepTxtBlack": 100},
+    {"name": "violet", "val": "157, 41, 109", "txtColor": "white", "stepTxtBlack": 50}
+  ],
+  "arrPointColorList": [
+    { "name": "primary", "val": "16, 195, 81", "txtColor": "black", "stepTxtBlack": 80},
+    { "name": "secondary", "val": "0, 165, 60", "txtColor": "white", "stepTxtBlack": 90},
+    { "name": "tertiary", "val": "0, 82, 195", "txtColor": "white", "stepTxtBlack": 60}
+  ],
+  "arrSystemColorList": [
+    { "name": "danger", "val": "230, 87, 87", "txtColor": "white", "info": "오류, 금지, 위험, 삭제, 불가", "stepTxtBlack": 80},
+    { "name": "warning", "val": "255, 216, 54", "txtColor": "black", "info": "주의, 조심, 알림", "stepTxtBlack": 100},
+    { "name": "success", "val": "63, 211, 84", "txtColor": "black", "info": "성공, 진행, 완료", "stepTxtBlack": 100},
+    { "name": "info", "val": "12, 139, 235", "txtColor": "white", "info": "강조, 정보, 확인", "stepTxtBlack": 80}
+  ]
+}

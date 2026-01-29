@@ -1,0 +1,28 @@
+<%#
+  {
+    'group': '2. 서브',
+    'depth': '2. 서브',
+    'class': '',
+    'comments': ''
+  }
+#%>
+<%#_
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  comments : 비고
+_%>
+<%_
+  const lang = 'ko';
+  const depth = 2;
+  const _src = '../'.repeat(depth + 1);
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+  const pathImg = () => _src + 'images/';
+_%>
+<%- include('../layout/_header', {
+  lang, _src, title: '서브 페이지',
+}) _%>
+<main id="mainContent">
+  <h2>서브 TEST TEST<i class="fa-thin fa-circle-xmark"></i></h2>
+</main>
+<%- include('../layout/_footer', {_src}) %>

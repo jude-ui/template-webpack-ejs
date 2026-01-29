@@ -1,0 +1,58 @@
+<%#
+  {
+    'group': '1. 동신대 통합플랫폼 가이드',
+    'depth': '2. 로그인 관련__'
+  }
+%>
+<%#
+  class : tr 클래스명 (point_add(추가), point_update(수정), point_remove(삭제), point_delete(삭제 표시 && 페이지 확인 가능))
+  group : 구분 가능한 그룹명
+  depth : 뎁스 이름(각각의 뎁스는 __ 로 구분 가능)
+  comments : 비고
+%>
+<%_
+  const depth = 1;
+  const _src = '../'.repeat(depth + 1);
+  const thumbImg = (sizeX = 200, sizeY = 200) => `https://placehold.co/${sizeX}x${sizeY}`;
+_%>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <%- include('./layout/_head', {
+    title: '컴포넌트 가이드',
+    _src,
+  }) %>
+</head>
+<body>
+  
+  <div class="g-wrap-login">
+    <form action="#">
+      <fieldset>
+        <legend class="blind">로그인 입력폼</legend>
+          <div class="g-inner-login">
+            <img src="../../images/guide/logo_dongsin.png" class="w-200" alt="동신대학교 통합개발플랫폼">
+            <div class="g-group-input">
+              <input type="text" placeholder="아이디를 입력하세요" class="d_inp_comm" title="아이디">
+              <input type="password" placeholder="비밀번호를 입력하세요" class="d_inp_comm" title="비밀번호">
+            </div>
+            <a href="#none" class="d_btn d_btn_black lg">로그인</a>
+          </div>
+      </fieldset>
+    </form>
+    <div class="g-login-foot">
+      <div class="g-inner-login">
+        <small>ⓒ DONGSHIN UNIVERSITY. All Rights Reserved.</small>
+        <img src="../../images/guide/img_character.png" class="g-img-character" width="580" alt="">
+      </div>
+    </div>
+  </div>
+  <%_ if (process.env.NODE_ENV === 'development') { _%>
+  <script src="../../js/index.js"></script>
+  <%_ } _%>
+  <script src="../../js/lib/jquery-3.5.1.min.js"></script>
+  <script src="../../js/lib/swiper-11.2.6.min.js"></script>
+  <script src="../../js/guide/prism-1.29.0.min.js"></script>
+  <script src="../../js/components/components.js"></script>
+  <script src="../../js/guide/guide.js"></script>
+</body>
+</html>
